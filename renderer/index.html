@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self'">
+  <link rel="stylesheet" href="style.css">
+  <title>Serene Focus</title>
+</head>
+<body>
+  <div id="app" data-mode="focus">
+    <!-- Header bar -->
+    <div class="titlebar">
+      <span class="titlebar-title">Serene Focus</span>
+    </div>
+
+    <!-- Main content -->
+    <div class="content" id="contentArea">
+      <!-- Session progress dots -->
+      <div class="session-track" id="sessionTrack">
+        <span class="session-dot"></span>
+        <span class="session-divider"></span>
+        <span class="session-dot"></span>
+        <span class="session-divider"></span>
+        <span class="session-dot"></span>
+        <span class="session-divider"></span>
+        <span class="session-dot current"></span>
+        <span class="session-divider"></span>
+        <span class="session-dot"></span>
+        <span class="session-divider"></span>
+        <span class="session-dot"></span>
+      </div>
+
+      <!-- Mode header -->
+      <div class="mode-header">
+        <div class="mode-label" id="modeLabel">专注</div>
+        <div class="mode-subtitle" id="modeSubtitle">第 1 个番茄</div>
+      </div>
+
+      <!-- Timer Ring -->
+      <div class="ring-stage" id="ringStage">
+        <div class="ring-halo"></div>
+        <svg class="ring-svg" viewBox="0 0 210 210" xmlns="http://www.w3.org/2000/svg">
+          <circle class="ring-ticks" cx="105" cy="105" r="100"/>
+          <circle class="ring-bg" cx="105" cy="105" r="90"/>
+          <circle class="ring-fg" id="ringFg" cx="105" cy="105" r="90"/>
+        </svg>
+        <div class="timer-display">
+          <span class="timer-minutes" id="timerMin">25</span>
+          <span class="timer-colon">:</span>
+          <span class="timer-seconds" id="timerSec">00</span>
+        </div>
+      </div>
+
+      <!-- Primary control -->
+      <div class="control-primary">
+        <button class="btn-play" id="btnPlay">
+          <span class="icon-play"></span>
+          <span class="icon-pause"></span>
+        </button>
+      </div>
+
+      <!-- Secondary controls -->
+      <div class="controls-secondary">
+        <button class="btn-icon" id="btnReset" title="重置">
+          <svg viewBox="0 0 24 24">
+            <path d="M1 4v6h6"/><path d="M3.5 16A9 9 0 1 0 2 11"/>
+          </svg>
+        </button>
+        <button class="btn-icon" id="btnSkip" title="跳过">
+          <svg viewBox="0 0 24 24">
+            <path d="M5 4l10 8-10 8z"/><path d="M19 5v14"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Segmented mode switch -->
+      <div class="mode-switch">
+        <div class="mode-switch-bg"></div>
+        <button class="mode-switch-btn active" id="btnFocusMode">专注</button>
+        <button class="mode-switch-btn"        id="btnBreakMode">休息</button>
+      </div>
+
+      <!-- Footer -->
+      <div class="footer">
+        <div class="footer-status">
+          <span id="statusText">就绪</span>
+        </div>
+        <div class="footer-actions">
+          <button class="btn-footer-icon active" id="btnSound" title="声音">🔔</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="renderer.js"></script>
+</body>
+</html>

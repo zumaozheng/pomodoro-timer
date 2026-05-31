@@ -1,0 +1,583 @@
+/* ============================================================
+   SERENE FOCUS — Design System
+   ============================================================ */
+
+:root {
+  /* Focus mode palette — warm terracotta */
+  --focus-primary: #e07a5f;
+  --focus-primary-soft: #e8927c;
+  --focus-glow: rgba(224, 122, 95, 0.35);
+  --focus-glow-strong: rgba(224, 122, 95, 0.55);
+  --focus-bg-accent: rgba(224, 122, 95, 0.08);
+
+  /* Break mode palette — calming sage */
+  --break-primary: #81b29a;
+  --break-primary-soft: #9cc4af;
+  --break-glow: rgba(129, 178, 154, 0.35);
+  --break-glow-strong: rgba(129, 178, 154, 0.55);
+  --break-bg-accent: rgba(129, 178, 154, 0.08);
+
+  /* Base theme */
+  --bg-deep: #1c1b1f;
+  --bg-surface: #252429;
+  --bg-surface-hover: #2e2d32;
+  --text-primary: #e8e6e3;
+  --text-secondary: #8b8990;
+  --text-muted: #5c5a62;
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-medium: rgba(255, 255, 255, 0.10);
+
+  /* Dynamic — set by mode */
+  --accent: var(--focus-primary);
+  --accent-soft: var(--focus-primary-soft);
+  --accent-glow: var(--focus-glow);
+  --accent-glow-strong: var(--focus-glow-strong);
+  --accent-bg: var(--focus-bg-accent);
+
+  --ring-radius: 90;
+  --ring-circumference: 565.49;
+  --ring-stroke: 11;
+}
+
+/* Break mode overrides */
+[data-mode="break"] {
+  --accent: var(--break-primary);
+  --accent-soft: var(--break-primary-soft);
+  --accent-glow: var(--break-glow);
+  --accent-glow-strong: var(--break-glow-strong);
+  --accent-bg: var(--break-bg-accent);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* ------------------------------------------------------------
+   Body
+   ------------------------------------------------------------ */
+body {
+  background: var(--bg-deep);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden;
+}
+
+/* ------------------------------------------------------------
+   App container
+   ------------------------------------------------------------ */
+#app {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* ------------------------------------------------------------
+   Title bar
+   ------------------------------------------------------------ */
+.titlebar {
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.015);
+  border-bottom: 1px solid var(--border-subtle);
+  flex-shrink: 0;
+  -webkit-app-region: drag;
+}
+
+.titlebar-title {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+}
+
+/* ------------------------------------------------------------
+   Main content
+   ------------------------------------------------------------ */
+.content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 18px 28px 20px;
+  gap: 0;
+  overflow-y: auto;
+}
+
+.content::-webkit-scrollbar { display: none; }
+
+/* ------------------------------------------------------------
+   Session progress dots
+   ------------------------------------------------------------ */
+.session-track {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.session-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--border-medium);
+  transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.session-dot.done {
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent-glow);
+}
+
+.session-dot.current {
+  background: transparent;
+  border: 2px solid var(--accent);
+  box-shadow: 0 0 6px var(--accent-glow);
+  animation: dotPulse 2s ease-in-out infinite;
+}
+
+@keyframes dotPulse {
+  0%, 100% { box-shadow: 0 0 6px var(--accent-glow); }
+  50%      { box-shadow: 0 0 14px var(--accent-glow-strong); }
+}
+
+.session-divider {
+  width: 5px;
+  height: 1px;
+  background: var(--border-medium);
+  border-radius: 1px;
+}
+
+/* ------------------------------------------------------------
+   Mode header
+   ------------------------------------------------------------ */
+.mode-header {
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.mode-label {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  color: var(--accent);
+  transition: color 0.6s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+.mode-subtitle {
+  font-size: 11px;
+  color: var(--text-muted);
+  letter-spacing: 1.5px;
+  margin-top: 3px;
+}
+
+/* ------------------------------------------------------------
+   Timer Ring
+   ------------------------------------------------------------ */
+.ring-stage {
+  position: relative;
+  width: 210px;
+  height: 210px;
+  margin-bottom: 18px;
+  flex-shrink: 0;
+}
+
+.ring-svg {
+  width: 210px;
+  height: 210px;
+  filter: drop-shadow(0 0 18px var(--accent-glow));
+  transition: filter 0.6s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+.ring-bg {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.05);
+  stroke-width: var(--ring-stroke);
+}
+
+.ring-fg {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: var(--ring-stroke);
+  stroke-linecap: round;
+  stroke-dasharray: var(--ring-circumference);
+  stroke-dashoffset: 0;
+  transform: rotate(-90deg);
+  transform-origin: center;
+  transition:
+    stroke-dashoffset 0.3s linear,
+    stroke 0.6s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+/* Tick marks — 12 evenly spaced around the ring */
+.ring-ticks {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.12);
+  stroke-width: 2;
+  stroke-dasharray: 2 49.74;
+  stroke-linecap: round;
+  transform: rotate(-90deg);
+  transform-origin: center;
+}
+
+/* Breathing halo */
+.ring-halo {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 160px; height: 160px;
+  margin: -80px 0 0 -80px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.5s;
+  pointer-events: none;
+}
+
+.running .ring-halo {
+  opacity: 1;
+  animation: breathe 3s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  0%, 100% { transform: scale(0.95); opacity: 0.35; }
+  50%      { transform: scale(1.12); opacity: 0.65; }
+}
+
+/* ------------------------------------------------------------
+   Timer display
+   ------------------------------------------------------------ */
+.timer-display {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: baseline;
+  gap: 1px;
+}
+
+.timer-minutes {
+  font-size: 52px;
+  font-weight: 200;
+  letter-spacing: -1px;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+  transition: color 0.4s;
+  line-height: 1;
+}
+
+.timer-colon {
+  font-size: 52px;
+  font-weight: 200;
+  color: var(--text-primary);
+  opacity: 0.6;
+  line-height: 1;
+  animation: colonBlink 1s step-end infinite;
+}
+
+.paused .timer-colon {
+  animation: none;
+  opacity: 0.3;
+}
+
+.running .timer-colon {
+  animation: colonBlink 1s step-end infinite;
+}
+
+/* When neither running nor paused, no blink (initial state) */
+#app:not(.running):not(.paused) .timer-colon {
+  animation: none;
+  opacity: 0.6;
+}
+
+@keyframes colonBlink {
+  0%, 100% { opacity: 0.6; }
+  50%      { opacity: 0.15; }
+}
+
+.timer-seconds {
+  font-size: 36px;
+  font-weight: 300;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  padding-top: 2px;
+}
+
+/* ------------------------------------------------------------
+   Primary control button
+   ------------------------------------------------------------ */
+.control-primary {
+  margin-bottom: 8px;
+}
+
+.btn-play {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  background:
+    radial-gradient(circle at 40% 35%, var(--accent-soft) 0%, var(--accent) 100%);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.3s ease;
+  box-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.3),
+    0 4px 16px var(--accent-glow),
+    0 8px 32px rgba(0, 0, 0, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  outline: none;
+}
+
+.btn-play:hover {
+  transform: scale(1.06);
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.35),
+    0 6px 24px var(--accent-glow-strong),
+    0 12px 40px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.btn-play:active {
+  transform: scale(0.94);
+  box-shadow:
+    0 1px 4px rgba(0, 0, 0, 0.4),
+    0 2px 8px var(--accent-glow),
+    inset 0 2px 4px rgba(0, 0, 0, 0.2);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+/* Play icon — triangle */
+.icon-play {
+  display: block;
+  width: 0;
+  height: 0;
+  border-left: 16px solid #fff;
+  border-top: 10px solid transparent;
+  border-bottom: 10px solid transparent;
+  margin-left: 3px;
+  filter: drop-shadow(0 1px 2px rgba(0,0,0,0.2));
+}
+
+/* Pause icon — two bars */
+.icon-pause {
+  display: none;
+  gap: 5px;
+}
+
+.icon-pause::before,
+.icon-pause::after {
+  content: '';
+  display: block;
+  width: 5px;
+  height: 18px;
+  background: #fff;
+  border-radius: 1.5px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+}
+
+/* Icon visibility driven by .running on #app */
+#app:not(.running) .icon-play { display: block; }
+#app:not(.running) .icon-pause { display: none; }
+#app.running .icon-play { display: none; }
+#app.running .icon-pause { display: flex; }
+
+/* Spinning ring around play button when running */
+#app.running .btn-play::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  border-top-color: var(--accent);
+  border-right-color: var(--accent);
+  opacity: 0.5;
+  animation: btnRingSpin 2s linear infinite;
+}
+
+@keyframes btnRingSpin {
+  to { transform: rotate(360deg); }
+}
+
+/* ------------------------------------------------------------
+   Secondary controls
+   ------------------------------------------------------------ */
+.controls-secondary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  margin-bottom: 14px;
+}
+
+.btn-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--border-medium);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.25s ease;
+  outline: none;
+}
+
+.btn-icon:hover {
+  color: var(--text-secondary);
+  border-color: var(--border-medium);
+  background: rgba(255, 255, 255, 0.04);
+  transform: scale(1.05);
+}
+
+.btn-icon:active {
+  transform: scale(0.92);
+}
+
+.btn-icon svg {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ------------------------------------------------------------
+   Segmented mode switch
+   ------------------------------------------------------------ */
+.mode-switch {
+  position: relative;
+  display: flex;
+  background: var(--bg-surface);
+  border-radius: 22px;
+  padding: 3px;
+  gap: 2px;
+  border: 1px solid var(--border-subtle);
+  margin-bottom: 14px;
+}
+
+.mode-switch-bg {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: calc(50% - 2px);
+  height: calc(100% - 6px);
+  background: var(--accent);
+  border-radius: 20px;
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  z-index: 0;
+}
+
+[data-mode="break"] .mode-switch-bg {
+  transform: translateX(100%);
+}
+
+.mode-switch-btn {
+  flex: 1;
+  position: relative;
+  z-index: 1;
+  padding: 9px 22px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 500;
+  font-family: inherit;
+  letter-spacing: 1px;
+  cursor: pointer;
+  border-radius: 20px;
+  transition: color 0.35s ease;
+  white-space: nowrap;
+  outline: none;
+}
+
+.mode-switch-btn.active {
+  color: #fff;
+}
+
+/* ------------------------------------------------------------
+   Footer
+   ------------------------------------------------------------ */
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: auto;
+}
+
+.footer-status {
+  font-size: 11px;
+  color: var(--text-muted);
+  letter-spacing: 0.5px;
+}
+
+.footer-status span {
+  color: var(--accent);
+  font-weight: 500;
+  transition: color 0.4s;
+}
+
+.footer-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.btn-footer-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  font-size: 13px;
+  outline: none;
+}
+
+.btn-footer-icon:hover {
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.btn-footer-icon.active {
+  color: var(--accent);
+}
+
+/* ------------------------------------------------------------
+   Sparkle particles (on session completion)
+   ------------------------------------------------------------ */
+@keyframes sparkle {
+  0%   { opacity: 0; transform: scale(0) rotate(0deg); }
+  40%  { opacity: 1; transform: scale(1.2) rotate(20deg); }
+  100% { opacity: 0; transform: scale(0.5) rotate(45deg); }
+}
+
+.sparkle-particle {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: sparkle 0.8s ease-out forwards;
+}
